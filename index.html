@@ -58,6 +58,11 @@
         <button class="nav-link" data-nav="annees"><span class="nav-dot"></span>Années</button>
         <button class="nav-link nav-link-highlight" data-nav="voyages"><span class="nav-dot"></span>Prochains voyages</button>
       </nav>
+
+      <button class="add-photo-nav-btn" id="openUploadBtn" type="button" title="Ajouter des photos ou vidéos">
+        <span aria-hidden="true">＋</span>
+        <span>Ajouter</span>
+      </button>
     </div>
   </header>
 
@@ -155,7 +160,7 @@
 
           <article class="dest-card" data-nav="lifestyle" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/lifestyle/lifestyle-10.jpg" alt="Instants du quotidien et escapades à deux" loading="lazy" />
+              <img src="media/lifestyle/lifestyle-12.jpg" alt="Rémi et Léna ensemble, instants du quotidien" loading="lazy" />
               <span class="dest-code">CHAPITRE 04 • LIFE</span>
             </div>
             <div class="dest-body">
@@ -190,10 +195,13 @@
           <div class="passport-badge"><span>✈ PASSEPORT • ESCALE 01</span><span class="sep">•</span><span>ALBANIE (ALB) • 2026</span></div>
           <h1>Albanie</h1>
           <p class="banner-lead">Des eaux cristallines du lac Komani et de la rivière Shala aux ruelles historiques de Berat, jusqu’aux couchers de soleil inoubliables face à la mer à Saranda et Ksamil.</p>
-          <div class="filter-bar" data-filter-for="albanie">
-            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">40</span>)</button>
-            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">35</span>)</button>
-            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">5</span>)</button>
+          <div class="banner-actions">
+            <div class="filter-bar" data-filter-for="albanie">
+              <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">40</span>)</button>
+              <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">35</span>)</button>
+              <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">5</span>)</button>
+            </div>
+            <button class="btn-add-inline" type="button" data-open-upload="albanie">＋ Ajouter ici</button>
           </div>
         </div>
         <div class="gallery-grid" id="grid-albanie"></div>
@@ -207,10 +215,13 @@
           <div class="passport-badge"><span>✈ PASSEPORT • ESCALE 02</span><span class="sep">•</span><span>MAJORQUE (PMI) • 2024 – 2025</span></div>
           <h1>Majorque</h1>
           <p class="banner-lead">Nos escapades méditerranéennes de 2024 et 2025 entre criques translucides, couchers de soleil sur la Serra de Tramuntana, Palma Aquarium et balades main dans la main.</p>
-          <div class="filter-bar" data-filter-for="majorque" id="filterBarMajorque" hidden>
-            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">0</span>)</button>
-            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">0</span>)</button>
-            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">0</span>)</button>
+          <div class="banner-actions">
+            <div class="filter-bar" data-filter-for="majorque" id="filterBarMajorque" hidden>
+              <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">0</span>)</button>
+              <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">0</span>)</button>
+              <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">0</span>)</button>
+            </div>
+            <button class="btn-add-inline" type="button" data-open-upload="majorque">＋ Ajouter ici</button>
           </div>
         </div>
         <div class="gallery-grid" id="grid-majorque"></div>
@@ -229,10 +240,13 @@
           <div class="passport-badge"><span>✈ PASSEPORT • ESCALE 03</span><span class="sep">•</span><span>PARIS (PAR) • 2026</span></div>
           <h1>Paris</h1>
           <p class="banner-lead">La Ville Lumière en hiver : la Tour Eiffel étincelante dans la nuit, Montmartre et le Sacré-Cœur, les salons dorés du Louvre, Notre-Dame, dîner chez Chartier et les illuminations féeriques de Noël.</p>
-          <div class="filter-bar" data-filter-for="paris">
-            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">18</span>)</button>
-            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">16</span>)</button>
-            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">2</span>)</button>
+          <div class="banner-actions">
+            <div class="filter-bar" data-filter-for="paris">
+              <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">18</span>)</button>
+              <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">16</span>)</button>
+              <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">2</span>)</button>
+            </div>
+            <button class="btn-add-inline" type="button" data-open-upload="paris">＋ Ajouter ici</button>
           </div>
         </div>
         <div class="gallery-grid" id="grid-paris"></div>
@@ -246,10 +260,13 @@
           <div class="passport-badge"><span>♥ CHAPITRE 04 • AU QUOTIDIEN</span><span class="sep">•</span><span>LIFESTYLE</span></div>
           <h1>Lifestyle</h1>
           <p class="banner-lead">Parce que les plus beaux voyages sont aussi ceux du quotidien : nos virées shopping, nos bonnes tables, nos selfies improvisés et tous nos moments simples à deux.</p>
-          <div class="filter-bar" data-filter-for="lifestyle">
-            <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">42</span>)</button>
-            <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">40</span>)</button>
-            <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">2</span>)</button>
+          <div class="banner-actions">
+            <div class="filter-bar" data-filter-for="lifestyle">
+              <button class="filter-btn active" data-filter="all">Tout (<span class="cnt-all">42</span>)</button>
+              <button class="filter-btn" data-filter="image">Photos (<span class="cnt-img">40</span>)</button>
+              <button class="filter-btn" data-filter="video">Vidéos (<span class="cnt-vid">2</span>)</button>
+            </div>
+            <button class="btn-add-inline" type="button" data-open-upload="lifestyle">＋ Ajouter ici</button>
           </div>
         </div>
         <div class="gallery-grid" id="grid-lifestyle"></div>
@@ -322,7 +339,10 @@
             <canvas id="globeCanvas"></canvas>
             <div class="globe-pin globe-pin-origin" id="pinTarbes">📍 Tarbes, France</div>
             <div class="globe-pin globe-pin-dest" id="pinThailand">🌺 Thaïlande</div>
-            <button type="button" class="globe-reset-btn" id="resetGlobeBtn">⟳ Recentrer le trajet</button>
+            <div class="globe-controls">
+              <button type="button" class="globe-ctrl-btn" id="toggleGlobeBtn">⏸ Pause</button>
+              <button type="button" class="globe-ctrl-btn" id="resetGlobeBtn">⟳ Recentrer le trajet</button>
+            </div>
           </div>
 
           <div class="globe-legend">
@@ -332,18 +352,14 @@
           </div>
         </div>
 
-        <div class="upcoming-download-box">
-          <button type="button" class="download-emblem" id="upcomingDownloadBtn" aria-label="Album Thaïlande prochainement téléchargeable">
-            <span class="download-ring"></span>
-            <svg viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
-              <path d="M32 12V40M32 40L21 29M32 40L43 29" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M14 44V49C14 51.2091 15.7909 53 18 53H46C48.2091 53 50 51.2091 50 49V44" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
-            </svg>
-          </button>
-          <p class="upcoming-label">Prochainement</p>
-          <p class="upcoming-sub" id="upcomingFeedback">
-            L’album photo et vidéo de notre voyage en Thaïlande sera disponible ici dès notre retour.
-          </p>
+        <div class="upcoming-loader-box" aria-live="polite">
+          <div class="big-loader-emblem" aria-hidden="true">
+            <div class="big-loader-ring"></div>
+            <div class="big-loader-ring-inner"></div>
+            <span class="big-loader-plane">✈</span>
+          </div>
+          <p class="upcoming-loader-label">Prochainement</p>
+          <p class="upcoming-loader-sub">Préparation du voyage Tarbes → Thaïlande…</p>
         </div>
       </div>
     </section>
@@ -367,6 +383,76 @@
       </div>
     </div>
     <button class="lb-nav lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+  </div>
+
+  <!-- Modale d'ajout facile de photos/vidéos -->
+  <div class="upload-modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" hidden>
+    <div class="upload-dialog">
+      <button class="upload-close" id="uploadCloseBtn" type="button" aria-label="Fermer">✕</button>
+      <div class="upload-head">
+        <span class="eyebrow">NOUVEAUX SOUVENIRS</span>
+        <h2 id="uploadModalTitle">Ajouter des photos ou vidéos</h2>
+        <p>Choisis les fichiers puis l’album où les ranger.</p>
+      </div>
+
+      <form id="uploadForm" class="upload-form">
+        <div class="upload-field">
+          <label class="upload-label">1. Où veux-tu les mettre ?</label>
+          <div class="dest-picker" id="uploadDestPicker">
+            <button type="button" class="dest-pick-btn active" data-dest="albanie">Albanie</button>
+            <button type="button" class="dest-pick-btn" data-dest="majorque">Majorque</button>
+            <button type="button" class="dest-pick-btn" data-dest="paris">Paris</button>
+            <button type="button" class="dest-pick-btn" data-dest="lifestyle">Lifestyle</button>
+          </div>
+        </div>
+
+        <div class="upload-row">
+          <div class="upload-field">
+            <label class="upload-label" for="uploadYearSelect">2. Année</label>
+            <select id="uploadYearSelect" class="upload-select">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+          <label class="upload-check">
+            <input type="checkbox" id="uploadFeaturedCheck" />
+            <span>Afficher aussi en Coups de cœur (Accueil)</span>
+          </label>
+        </div>
+
+        <div class="upload-field">
+          <label class="upload-label">3. Tes photos ou vidéos</label>
+          <div class="upload-dropzone" id="uploadDropzone" tabindex="0" role="button">
+            <input type="file" id="uploadFileInput" accept="image/*,video/*" multiple hidden />
+            <span class="dropzone-icon" aria-hidden="true">📷</span>
+            <strong>Clique ici ou glisse tes photos / vidéos</strong>
+            <span>Formats image &amp; vidéo acceptés (plusieurs fichiers possibles)</span>
+          </div>
+          <div class="upload-preview-grid" id="uploadPreviewGrid" hidden></div>
+        </div>
+
+        <details class="github-sync-box">
+          <summary>☁ Publier aussi en ligne sur GitHub (optionnel, pour tous vos appareils)</summary>
+          <p class="github-sync-note">
+            Sans jeton, tes photos sont enregistrées tout de suite sur cet appareil. Avec un jeton GitHub (<em>Personal Access Token</em> avec accès au dépôt <code>remitucou64-source/journal2bord</code>), elles sont aussi envoyées sur le site en ligne.
+          </p>
+          <input type="password" id="githubTokenInput" class="upload-input" placeholder="ghp_... (jeton GitHub optionnel)" autocomplete="off" />
+          <label class="upload-check upload-check-small">
+            <input type="checkbox" id="githubRememberToken" checked />
+            <span>Mémoriser le jeton sur cet appareil</span>
+          </label>
+        </details>
+
+        <p class="upload-status" id="uploadStatus" hidden></p>
+
+        <div class="upload-actions">
+          <button type="button" class="btn btn-secondary" id="uploadCancelBtn">Annuler</button>
+          <button type="submit" class="btn btn-primary" id="uploadSubmitBtn" disabled>Ajouter à l’album</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

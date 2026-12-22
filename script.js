@@ -161,7 +161,14 @@ const MEMORIES = [
   { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-37.jpg', location: 'Soirée élégante', title: 'Portrait complice sur le canapé', featured: false },
   { category: 'lifestyle', year: 2026, type: 'video', src: 'media/lifestyle/video-01.mp4', poster: 'media/lifestyle/poster-01.jpg', mime: 'video/mp4', location: 'Au quotidien', title: 'Moment vivant à deux', featured: false },
   { category: 'lifestyle', year: 2026, type: 'video', src: 'media/lifestyle/video-02.mp4', poster: 'media/lifestyle/poster-02.jpg', mime: 'video/mp4', location: 'Concours complet', title: 'Passage de l’obstacle rocheux', featured: false }
+  // [AUTO-MEMORIES-INSERT]
 ];
+
+const CUSTOM_MEMORIES = [];
+
+function getAllMemories() {
+  return [...MEMORIES, ...CUSTOM_MEMORIES];
+}
 
 function getItemYear(item) {
   return item.year || CATEGORY_DEFAULT_YEAR[item.category] || 2026;
@@ -170,9 +177,10 @@ function getItemYear(item) {
 function getUniqueMemories() {
   const seen = new Set();
   const unique = [];
-  for (const item of MEMORIES) {
-    if (!seen.has(item.src)) {
-      seen.add(item.src);
+  for (const item of getAllMemories()) {
+    const key = item.customId ? `custom-${item.customId}` : item.src;
+    if (!seen.has(key)) {
+      seen.add(key);
       unique.push(item);
     }
   }
@@ -269,6 +277,20 @@ function createMemoryCard(item, indexInList, listRef, showCategoryTag = false) {
     mediaWrap.appendChild(badge);
   }
 
+  if (item.customId) {
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'memory-delete-btn';
+    delBtn.title = 'Supprimer ce souvenir ajouté';
+    delBtn.setAttribute('aria-label', 'Supprimer ce souvenir');
+    delBtn.textContent = '🗑';
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteCustomMemory(item.customId);
+    });
+    mediaWrap.appendChild(delBtn);
+  }
+
   card.append(mediaWrap);
   return card;
 }
@@ -277,7 +299,7 @@ function renderCategory(category, filter = 'all') {
   const grid = document.getElementById(`grid-${category}`);
   if (!grid) return;
 
-  const allItems = MEMORIES.filter((m) => m.category === category);
+  const allItems = getAllMemories().filter((m) => m.category === category);
   const filtered = filter === 'all' ? allItems : allItems.filter((m) => m.type === filter);
 
   grid.innerHTML = '';
@@ -300,7 +322,7 @@ function renderCategory(category, filter = 'all') {
 function renderFeatured() {
   const featuredGrid = document.getElementById('featuredGrid');
   if (!featuredGrid) return;
-  const featuredItems = MEMORIES.filter((m) => m.featured);
+  const featuredItems = getAllMemories().filter((m) => m.featured);
   featuredGrid.innerHTML = '';
   featuredItems.forEach((item, idx) => featuredGrid.appendChild(createMemoryCard(item, idx, featuredItems, true)));
 }
@@ -312,7 +334,7 @@ let currentYearPage = 1;
 
 function getAvailableYears() {
   const yearSet = new Set(BASE_YEARS);
-  MEMORIES.forEach((m) => yearSet.add(getItemYear(m)));
+  getAllMemories().forEach((m) => yearSet.add(getItemYear(m)));
   return Array.from(yearSet).sort((a, b) => b - a);
 }
 
@@ -468,9 +490,23 @@ function updateHomeStats() {
   ['albanie', 'majorque', 'paris', 'lifestyle'].forEach((cat) => {
     const el = document.getElementById(`count-${cat}`);
     if (!el) return;
-    const count = MEMORIES.filter((m) => m.category === cat).length;
+    const count = getAllMemories().filter((m) => m.category === cat).length;
     el.textContent = cat === 'lifestyle' ? `${count} instants` : `${count} souvenir${count > 1 ? 's' : ''}`;
   });
+}
+
+function renderAllAlbums() {
+  updateHomeStats();
+  renderFeatured();
+  ['albanie', 'majorque', 'paris', 'lifestyle'].forEach((cat) => {
+    const activeBtn = document.querySelector(`.filter-bar[data-filter-for="${cat}"] .filter-btn.active`);
+    renderCategory(cat, activeBtn ? activeBtn.dataset.filter : 'all');
+  });
+  buildYearPickerCards();
+  if (selectedYear) {
+    buildYearSwitcherButtons();
+    renderSelectedYearPage();
+  }
 }
 
 document.querySelectorAll('.filter-bar[data-filter-for]').forEach((bar) => {
@@ -525,7 +561,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') stepLightbox(1);
 });
 
-/* ==================== GLOBE 3D MANUEL : TARBES -> THAÏLANDE ==================== */
+/* ==================== GLOBE 3D ANIMÉ (DA ROSE PÂLE & OR) : TARBES -> THAÏLANDE ==================== */
 let globeController = null;
 
 function createWorldMapTexture() {
@@ -534,15 +570,17 @@ function createWorldMapTexture() {
   canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
+  // Océan nacré & rose poudré harmonisé à la DA du site
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  oceanGrad.addColorStop(0, '#1e2f4d');
-  oceanGrad.addColorStop(0.5, '#264066');
-  oceanGrad.addColorStop(1, '#192742');
+  oceanGrad.addColorStop(0, '#fffbfd');
+  oceanGrad.addColorStop(0.48, '#fbe9f0');
+  oceanGrad.addColorStop(1, '#f2cfdd');
   ctx.fillStyle = oceanGrad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.strokeStyle = 'rgba(255, 232, 238, 0.10)';
-  ctx.lineWidth = 1;
+  // Graticule champagne-or subtil
+  ctx.strokeStyle = 'rgba(196, 154, 108, 0.28)';
+  ctx.lineWidth = 1.2;
   for (let lon = -180; lon <= 180; lon += 15) {
     const x = ((lon + 180) / 360) * canvas.width;
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
@@ -569,13 +607,18 @@ function createWorldMapTexture() {
     [[167, -46], [174, -41], [178, -37], [173, -35], [170, -43]]
   ];
 
+  // Continents en dégradé rose pétale & or champagne
   const landGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  landGrad.addColorStop(0, '#f3e5dc');
-  landGrad.addColorStop(0.5, '#ebd3c5');
-  landGrad.addColorStop(1, '#dfc0b0');
+  landGrad.addColorStop(0, '#eab2c5');
+  landGrad.addColorStop(0.5, '#d988a3');
+  landGrad.addColorStop(1, '#bd5e7e');
   ctx.fillStyle = landGrad;
-  ctx.strokeStyle = 'rgba(181, 84, 114, 0.45)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(140, 56, 83, 0.65)';
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgba(140, 56, 83, 0.16)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 3;
 
   continents.forEach((poly) => {
     ctx.beginPath();
@@ -586,7 +629,9 @@ function createWorldMapTexture() {
     });
     ctx.closePath();
     ctx.fill();
+    ctx.shadowBlur = 0;
     ctx.stroke();
+    ctx.shadowBlur = 8;
   });
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -606,27 +651,27 @@ function latLonToVector3(lat, lon, radius) {
 
 function createAirplaneMesh() {
   const planeGroup = new THREE.Group();
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x3b0a17, roughness: 0.25, metalness: 0.35 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x7f1d1d, roughness: 0.3 });
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xfffdfb, emissive: 0x4d1d2d, roughness: 0.22, metalness: 0.28 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: 0xd92638, emissive: 0x6b1220, roughness: 0.28 });
 
-  const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.016, 0.24, 14), bodyMat);
+  const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.017, 0.26, 16), bodyMat);
   fuselage.rotation.x = Math.PI / 2;
 
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.065, 14), redMat);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.07, 16), accentMat);
   nose.rotation.x = Math.PI / 2;
-  nose.position.z = 0.15;
+  nose.position.z = 0.16;
 
-  const wings = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.008, 0.055), bodyMat);
+  const wings = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.009, 0.06), accentMat);
   wings.position.set(0, 0, 0.015);
 
-  const tailFin = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.055, 0.04), redMat);
-  tailFin.position.set(0, 0.028, -0.095);
+  const tailFin = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.06, 0.045), accentMat);
+  tailFin.position.set(0, 0.03, -0.1);
 
-  const tailStab = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.006, 0.03), bodyMat);
-  tailStab.position.set(0, 0.005, -0.1);
+  const tailStab = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.007, 0.032), bodyMat);
+  tailStab.position.set(0, 0.006, -0.105);
 
   planeGroup.add(fuselage, nose, wings, tailFin, tailStab);
-  planeGroup.scale.setScalar(1.38);
+  planeGroup.scale.setScalar(1.42);
   return planeGroup;
 }
 
@@ -644,10 +689,14 @@ function initOrResizeGlobe() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(stage.clientWidth, stage.clientHeight);
 
-  scene.add(new THREE.AmbientLight(0xfff5f8, 1.15));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+  scene.add(new THREE.AmbientLight(0xfff6f9, 1.08));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
   keyLight.position.set(5, 4, 6);
   scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xf2c4d2, 0.55);
+  rimLight.position.set(-5, -2, -4);
+  scene.add(rimLight);
 
   const globeGroup = new THREE.Group();
   scene.add(globeGroup);
@@ -655,25 +704,35 @@ function initOrResizeGlobe() {
   const R = 1.68;
   globeGroup.add(new THREE.Mesh(
     new THREE.SphereGeometry(R, 64, 64),
-    new THREE.MeshPhongMaterial({ map: createWorldMapTexture(), shininess: 18 })
+    new THREE.MeshPhongMaterial({ map: createWorldMapTexture(), shininess: 22, specular: new THREE.Color(0xf9e6ec) })
   ));
 
+  // Halo atmosphérique rose-or
   globeGroup.add(new THREE.Mesh(
-    new THREE.SphereGeometry(R * 1.045, 48, 48),
-    new THREE.MeshBasicMaterial({ color: 0xf4a9c0, transparent: true, opacity: 0.14, side: THREE.BackSide })
+    new THREE.SphereGeometry(R * 1.055, 48, 48),
+    new THREE.MeshBasicMaterial({ color: 0xe08ca5, transparent: true, opacity: 0.22, side: THREE.BackSide })
   ));
+
+  // Anneau décoratif champagne-or incliné autour du globe
+  const orbitRing = new THREE.Mesh(
+    new THREE.TorusGeometry(R * 1.18, 0.006, 12, 120),
+    new THREE.MeshBasicMaterial({ color: 0xc49a6c, transparent: true, opacity: 0.35 })
+  );
+  orbitRing.rotation.x = Math.PI * 0.42;
+  orbitRing.rotation.y = 0.22;
+  globeGroup.add(orbitRing);
 
   // Coordonnées Tarbes (France) -> Thaïlande
   const tarbesVec = latLonToVector3(43.2328, 0.0781, R);
   const thailandVec = latLonToVector3(13.7563, 100.5018, R);
 
-  const originPin = new THREE.Mesh(new THREE.SphereGeometry(0.042, 18, 18), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+  const originPin = new THREE.Mesh(new THREE.SphereGeometry(0.044, 18, 18), new THREE.MeshBasicMaterial({ color: 0xc49a6c }));
   originPin.position.copy(tarbesVec);
-  const destPin = new THREE.Mesh(new THREE.SphereGeometry(0.048, 18, 18), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+  const destPin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 18), new THREE.MeshBasicMaterial({ color: 0xd92638 }));
   destPin.position.copy(thailandVec);
   globeGroup.add(originPin, destPin);
 
-  // Trajectoire courbe Tarbes -> Thaïlande
+  // Trajectoire courbe rouge Tarbes -> Thaïlande
   const arcPoints = [];
   for (let i = 0; i <= 80; i++) {
     const t = i / 80;
@@ -683,10 +742,10 @@ function initOrResizeGlobe() {
   }
   const flightCurve = new THREE.CatmullRomCurve3(arcPoints);
 
-  globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(flightCurve, 72, 0.018, 10, false), new THREE.MeshBasicMaterial({ color: 0xef4444 })));
-  globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(flightCurve, 72, 0.034, 10, false), new THREE.MeshBasicMaterial({ color: 0xf87171, transparent: true, opacity: 0.3 })));
+  globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(flightCurve, 72, 0.019, 10, false), new THREE.MeshBasicMaterial({ color: 0xd92638 })));
+  globeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(flightCurve, 72, 0.036, 10, false), new THREE.MeshBasicMaterial({ color: 0xf48b9c, transparent: true, opacity: 0.35 })));
 
-  const arrowHead = new THREE.Mesh(new THREE.ConeGeometry(0.058, 0.145, 16), new THREE.MeshBasicMaterial({ color: 0xdc2626 }));
+  const arrowHead = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.15, 16), new THREE.MeshBasicMaterial({ color: 0xd92638 }));
   arrowHead.position.copy(flightCurve.getPoint(0.985));
   arrowHead.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), flightCurve.getTangent(0.985).normalize());
   globeGroup.add(arrowHead);
@@ -700,7 +759,8 @@ function initOrResizeGlobe() {
   }
   focusOnRoute();
 
-  // Rotation 100 % manuelle (aucune rotation automatique H24)
+  // Rotation automatique 3D douce + contrôle manuel au glisser
+  let autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let isDragging = false;
   let prevX = 0;
   let prevY = 0;
@@ -738,6 +798,18 @@ function initOrResizeGlobe() {
   stage.addEventListener('pointerup', stopDragging);
   stage.addEventListener('pointercancel', stopDragging);
 
+  const toggleBtn = document.getElementById('toggleGlobeBtn');
+  if (toggleBtn) {
+    const syncBtn = () => {
+      toggleBtn.textContent = autoRotate ? '⏸ Pause' : '▶ Tourner';
+    };
+    syncBtn();
+    toggleBtn.addEventListener('click', () => {
+      autoRotate = !autoRotate;
+      syncBtn();
+    });
+  }
+
   document.getElementById('resetGlobeBtn').addEventListener('click', () => {
     velX = 0;
     velY = 0;
@@ -764,12 +836,15 @@ function initOrResizeGlobe() {
     if (!document.getElementById('view-voyages').classList.contains('active')) return;
     const delta = Math.min(clock.getDelta(), 0.05);
 
-    // Inertie douce uniquement quand tu viens de le lancer, puis arrêt complet
-    if (!isDragging && (Math.abs(velX) > 0.0001 || Math.abs(velY) > 0.0001)) {
-      globeGroup.rotation.y += velY;
-      globeGroup.rotation.x = Math.max(-1.1, Math.min(1.1, globeGroup.rotation.x + velX));
-      velX *= 0.9;
-      velY *= 0.9;
+    if (!isDragging) {
+      if (Math.abs(velX) > 0.0001 || Math.abs(velY) > 0.0001) {
+        globeGroup.rotation.y += velY;
+        globeGroup.rotation.x = Math.max(-1.1, Math.min(1.1, globeGroup.rotation.x + velX));
+        velX *= 0.92;
+        velY *= 0.92;
+      } else if (autoRotate) {
+        globeGroup.rotation.y += delta * 0.24;
+      }
     }
 
     flightProgress = (flightProgress + delta * 0.19) % 1;
@@ -797,19 +872,436 @@ function initOrResizeGlobe() {
   animate();
 }
 
-document.getElementById('upcomingDownloadBtn').addEventListener('click', () => {
-  const fb = document.getElementById('upcomingFeedback');
-  fb.textContent = 'Bientôt disponible : les photos et vidéos de notre voyage Tarbes → Thaïlande seront téléchargeables ici ♥';
-  fb.style.color = 'var(--rose-deep)';
-  fb.style.fontWeight = '600';
-});
+/* ==================== STOCKAGE LOCAL (INDEXEDDB) & AJOUT FACILE DE PHOTOS ==================== */
+const DB_NAME = 'notre_vie_db';
+const DB_STORE = 'custom_memories';
+const GITHUB_OWNER = 'remitucou64-source';
+const GITHUB_REPO = 'journal2bord';
+const GITHUB_TOKEN_STORAGE = 'notre_vie_gh_token';
+
+function openMemoriesDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) {
+      reject(new Error('IndexedDB indisponible'));
+      return;
+    }
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function loadCustomMemories() {
+  try {
+    const db = await openMemoriesDB();
+    const records = await new Promise((resolve, reject) => {
+      const tx = db.transaction(DB_STORE, 'readonly');
+      const req = tx.objectStore(DB_STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+    CUSTOM_MEMORIES.length = 0;
+    records
+      .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+      .forEach((rec) => {
+        const blobUrl = URL.createObjectURL(rec.blob);
+        CUSTOM_MEMORIES.push({
+          customId: rec.id,
+          category: rec.category,
+          year: Number(rec.year) || CATEGORY_DEFAULT_YEAR[rec.category] || 2026,
+          type: rec.type,
+          src: blobUrl,
+          mime: rec.mime,
+          location: CATEGORY_LABELS[rec.category] || rec.category,
+          title: rec.title || 'Souvenir ajouté',
+          featured: Boolean(rec.featured)
+        });
+      });
+  } catch (err) {
+    console.warn('Chargement des souvenirs locaux impossible :', err);
+  }
+}
+
+async function saveCustomMemoryRecord(record) {
+  const db = await openMemoriesDB();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, 'readwrite');
+    tx.objectStore(DB_STORE).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function deleteCustomMemory(customId) {
+  try {
+    const db = await openMemoriesDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(DB_STORE, 'readwrite');
+      tx.objectStore(DB_STORE).delete(customId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    const idx = CUSTOM_MEMORIES.findIndex((m) => m.customId === customId);
+    if (idx !== -1) {
+      if (CUSTOM_MEMORIES[idx].src.startsWith('blob:')) {
+        URL.revokeObjectURL(CUSTOM_MEMORIES[idx].src);
+      }
+      CUSTOM_MEMORIES.splice(idx, 1);
+    }
+    renderAllAlbums();
+  } catch (err) {
+    console.warn('Suppression impossible :', err);
+  }
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      const commaIdx = result.indexOf(',');
+      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const binary = atob(b64.replace(/\s/g, ''));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+async function publishToGitHub(token, entries, onProgress) {
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  const uploadedSpecs = [];
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    if (onProgress) onProgress(`Envoi sur GitHub (${i + 1}/${entries.length})…`);
+    const extMatch = (entry.file.name || '').match(/\.([a-zA-Z0-9]+)$/);
+    const ext = extMatch ? extMatch[1].toLowerCase() : entry.type === 'video' ? 'mp4' : 'jpg';
+    const fileName = `custom-${Date.now()}-${i + 1}.${ext}`;
+    const repoPath = `media/${entry.category}/${fileName}`;
+    const contentB64 = await fileToBase64(entry.file);
+
+    const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: `Ajout souvenir ${entry.category} (${fileName})`,
+        content: contentB64
+      })
+    });
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || `Erreur GitHub (${putRes.status})`);
+    }
+    uploadedSpecs.push({
+      category: entry.category,
+      year: entry.year,
+      type: entry.type,
+      src: repoPath,
+      mime: entry.mime,
+      featured: entry.featured
+    });
+  }
+
+  if (onProgress) onProgress('Mise à jour de la galerie sur GitHub…');
+  const scriptRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/script.js`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+  });
+  if (!scriptRes.ok) {
+    throw new Error(`Impossible de lire script.js sur GitHub (${scriptRes.status})`);
+  }
+  const scriptJson = await scriptRes.json();
+  const currentScript = base64ToUtf8(scriptJson.content);
+  const marker = '  // [AUTO-MEMORIES-INSERT]';
+  if (!currentScript.includes(marker)) {
+    throw new Error('Marqueur d’insertion introuvable dans script.js');
+  }
+
+  const newLines = uploadedSpecs
+    .map((s) => {
+      const loc = CATEGORY_LABELS[s.category] || s.category;
+      const mimePart = s.type === 'video' && s.mime ? `, mime: '${s.mime}'` : '';
+      return `  { category: '${s.category}', year: ${s.year}, type: '${s.type}', src: '${s.src}'${mimePart}, location: '${loc}', title: 'Souvenir ajouté', featured: ${s.featured} },`;
+    })
+    .join('\n');
+
+  const updatedScript = currentScript.replace(marker, `${newLines}\n${marker}`);
+  const updateRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/script.js`, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify({
+      message: `Ajout de ${uploadedSpecs.length} souvenir(s) depuis le site`,
+      content: utf8ToBase64(updatedScript),
+      sha: scriptJson.sha
+    })
+  });
+  if (!updateRes.ok) {
+    const errData = await updateRes.json().catch(() => ({}));
+    throw new Error(errData.message || `Erreur mise à jour script.js (${updateRes.status})`);
+  }
+}
+
+(function initUploadSystem() {
+  const modal = document.getElementById('uploadModal');
+  const openNavBtn = document.getElementById('openUploadBtn');
+  const closeBtn = document.getElementById('uploadCloseBtn');
+  const cancelBtn = document.getElementById('uploadCancelBtn');
+  const form = document.getElementById('uploadForm');
+  const destPicker = document.getElementById('uploadDestPicker');
+  const yearSelect = document.getElementById('uploadYearSelect');
+  const featuredCheck = document.getElementById('uploadFeaturedCheck');
+  const dropzone = document.getElementById('uploadDropzone');
+  const fileInput = document.getElementById('uploadFileInput');
+  const previewGrid = document.getElementById('uploadPreviewGrid');
+  const submitBtn = document.getElementById('uploadSubmitBtn');
+  const statusEl = document.getElementById('uploadStatus');
+  const tokenInput = document.getElementById('githubTokenInput');
+  const rememberToken = document.getElementById('githubRememberToken');
+  if (!modal || !form) return;
+
+  let selectedDest = 'albanie';
+  let queuedFiles = [];
+
+  try {
+    const savedToken = localStorage.getItem(GITHUB_TOKEN_STORAGE);
+    if (savedToken && tokenInput) tokenInput.value = savedToken;
+  } catch (_) {}
+
+  function setDestination(dest) {
+    selectedDest = dest;
+    destPicker.querySelectorAll('.dest-pick-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.dest === dest);
+    });
+    const defYear = CATEGORY_DEFAULT_YEAR[dest] || 2026;
+    if (yearSelect) yearSelect.value = String(defYear);
+  }
+
+  function renderPreviews() {
+    previewGrid.innerHTML = '';
+    if (!queuedFiles.length) {
+      previewGrid.hidden = true;
+      submitBtn.disabled = true;
+      return;
+    }
+    previewGrid.hidden = false;
+    submitBtn.disabled = false;
+
+    queuedFiles.forEach((file, idx) => {
+      const item = document.createElement('div');
+      item.className = 'upload-preview-item';
+      const url = URL.createObjectURL(file);
+      if (file.type.startsWith('video/')) {
+        const vid = document.createElement('video');
+        vid.src = url;
+        vid.muted = true;
+        item.appendChild(vid);
+      } else {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = file.name;
+        img.onload = () => URL.revokeObjectURL(url);
+        item.appendChild(img);
+      }
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'upload-preview-remove';
+      removeBtn.textContent = '✕';
+      removeBtn.setAttribute('aria-label', 'Retirer ce fichier');
+      removeBtn.addEventListener('click', () => {
+        queuedFiles.splice(idx, 1);
+        renderPreviews();
+      });
+      item.appendChild(removeBtn);
+      previewGrid.appendChild(item);
+    });
+  }
+
+  function addFiles(fileList) {
+    const valid = Array.from(fileList || []).filter(
+      (f) => f.type.startsWith('image/') || f.type.startsWith('video/')
+    );
+    if (!valid.length) return;
+    queuedFiles = queuedFiles.concat(valid);
+    renderPreviews();
+    statusEl.hidden = true;
+  }
+
+  function openModal(presetDest) {
+    if (presetDest && CATEGORY_LABELS[presetDest]) {
+      setDestination(presetDest);
+    } else {
+      const activeView = document.querySelector('.view.active');
+      const current = activeView ? activeView.dataset.view : '';
+      setDestination(CATEGORY_LABELS[current] ? current : 'albanie');
+    }
+    statusEl.hidden = true;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  if (openNavBtn) openNavBtn.addEventListener('click', () => openModal());
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-upload]');
+    if (trigger) {
+      openModal(trigger.dataset.openUpload);
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  destPicker.addEventListener('click', (e) => {
+    const btn = e.target.closest('.dest-pick-btn');
+    if (btn) setDestination(btn.dataset.dest);
+  });
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener('change', () => {
+    addFiles(fileInput.files);
+    fileInput.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach((evt) => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach((evt) => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+    });
+  });
+  dropzone.addEventListener('drop', (e) => {
+    addFiles(e.dataTransfer ? e.dataTransfer.files : []);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!queuedFiles.length) return;
+
+    const year = Number(yearSelect.value) || CATEGORY_DEFAULT_YEAR[selectedDest] || 2026;
+    const featured = Boolean(featuredCheck.checked);
+    const token = tokenInput ? tokenInput.value.trim() : '';
+
+    submitBtn.disabled = true;
+    statusEl.hidden = false;
+    statusEl.textContent = 'Enregistrement des souvenirs…';
+
+    try {
+      if (token && rememberToken && rememberToken.checked) {
+        try {
+          localStorage.setItem(GITHUB_TOKEN_STORAGE, token);
+        } catch (_) {}
+      }
+
+      const entriesToSync = [];
+      for (let i = 0; i < queuedFiles.length; i++) {
+        const file = queuedFiles[i];
+        const isVideo = file.type.startsWith('video/');
+        const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${i}`;
+        const record = {
+          id,
+          category: selectedDest,
+          year,
+          type: isVideo ? 'video' : 'image',
+          mime: file.type || (isVideo ? 'video/mp4' : 'image/jpeg'),
+          featured,
+          createdAt: Date.now() + i,
+          blob: file
+        };
+        await saveCustomMemoryRecord(record);
+        const blobUrl = URL.createObjectURL(file);
+        CUSTOM_MEMORIES.push({
+          customId: id,
+          category: selectedDest,
+          year,
+          type: record.type,
+          src: blobUrl,
+          mime: record.mime,
+          location: CATEGORY_LABELS[selectedDest] || selectedDest,
+          title: 'Souvenir ajouté',
+          featured
+        });
+        entriesToSync.push({
+          file,
+          category: selectedDest,
+          year,
+          type: record.type,
+          mime: record.mime,
+          featured
+        });
+      }
+
+      if (token) {
+        await publishToGitHub(token, entriesToSync, (msg) => {
+          statusEl.textContent = msg;
+        });
+      }
+
+      renderAllAlbums();
+      queuedFiles = [];
+      renderPreviews();
+      featuredCheck.checked = false;
+      closeModal();
+      switchView(selectedDest);
+    } catch (err) {
+      statusEl.textContent = `Ajouté localement, mais erreur GitHub : ${err.message}`;
+      renderAllAlbums();
+      submitBtn.disabled = false;
+    }
+  });
+})();
 
 // Initialisation
-updateHomeStats();
-renderFeatured();
-['albanie', 'majorque', 'paris', 'lifestyle'].forEach((cat) => renderCategory(cat, 'all'));
-buildYearPickerCards();
+renderAllAlbums();
 resetYearSelection();
+loadCustomMemories().then(() => {
+  if (CUSTOM_MEMORIES.length > 0) renderAllAlbums();
+});
 
 const initialHash = window.location.hash.replace('#', '');
 if (['accueil', 'albanie', 'majorque', 'paris', 'lifestyle', 'annees', 'voyages'].includes(initialHash)) {
