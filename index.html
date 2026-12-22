@@ -59,7 +59,7 @@
         <button class="nav-link nav-link-highlight" data-nav="voyages"><span class="nav-dot"></span>Prochains voyages</button>
       </nav>
 
-      <button class="add-photo-nav-btn" id="openUploadBtn" type="button" title="Ajouter des photos ou vidéos">
+      <button class="add-photo-nav-btn" id="openUploadBtn" type="button" aria-label="Ajouter des photos ou vidéos">
         <span aria-hidden="true">＋</span>
         <span>Ajouter</span>
       </button>
@@ -67,6 +67,7 @@
   </header>
 
   <main class="main-content">
+    <p class="load-notice" id="loadNotice" role="status">Chargement des souvenirs…</p>
     <!-- ==================== ACCUEIL ==================== -->
     <section class="view active" id="view-accueil" data-view="accueil">
       <div class="container">
@@ -86,8 +87,8 @@
               <button class="btn btn-secondary" data-nav="voyages">✈ Prochains voyages</button>
             </div>
             <div class="hero-stats">
-              <div class="stat-pill"><strong id="statPhotos">0</strong><span>Photos gravées</span></div>
-              <div class="stat-pill"><strong id="statVideos">0</strong><span>Vidéos souvenirs</span></div>
+              <div class="stat-pill"><strong id="statPhotos">…</strong><span>Photos gravées</span></div>
+              <div class="stat-pill"><strong id="statVideos">…</strong><span>Vidéos souvenirs</span></div>
               <div class="stat-pill"><strong>4</strong><span>Escales &amp; chapitres</span></div>
             </div>
           </div>
@@ -100,10 +101,10 @@
                 <span>♥ DEPUIS 2024 ♥</span>
               </div>
               <figure class="polaroid polaroid-main">
-                <img src="media/accueil/hero.jpg" alt="Coucher de soleil face à la mer en Albanie" />
+                <img src="https://journal2bord-photos.pages.dev/fichiers/fixes/accueil.jpg" alt="Coucher de soleil face à la mer en Albanie" />
               </figure>
               <figure class="polaroid polaroid-secondary">
-                <img src="media/accueil/souvenir-paris.jpg" alt="Selfie devant la Tour Eiffel à Paris" />
+                <img src="https://journal2bord-photos.pages.dev/fichiers/fixes/accueil-paris.jpg" alt="Selfie devant la Tour Eiffel à Paris" />
               </figure>
             </div>
           </div>
@@ -124,11 +125,11 @@
         <div class="destinations-grid">
           <article class="dest-card" data-nav="albanie" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/albanie/albanie-25.jpg" alt="Eaux turquoise de Ksamil en Albanie" loading="lazy" />
+              <img src="https://journal2bord-photos.pages.dev/fichiers/fixes/couverture-albanie.jpg" alt="Eaux turquoise de Ksamil en Albanie" loading="lazy" />
               <span class="dest-code">ESCALE 01 • ALB • 2026</span>
             </div>
             <div class="dest-body">
-              <div class="dest-top"><h3>Albanie</h3><span class="dest-count" id="count-albanie">40 souvenirs</span></div>
+              <div class="dest-top"><h3>Albanie</h3><span class="dest-count" id="count-albanie">…</span></div>
               <p>Lac Komani, rivière Shala, ruelles blanches de Berat et couchers de soleil dorés sur la mer.</p>
               <span class="dest-link">Ouvrir l’album →</span>
             </div>
@@ -136,11 +137,11 @@
 
           <article class="dest-card" data-nav="majorque" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/majorque/majorque-54.jpg" alt="Plage et eau turquoise à Majorque" loading="lazy" />
+              <img src="https://journal2bord-photos.pages.dev/fichiers/fixes/couverture-majorque.jpg" alt="Plage et eau turquoise à Majorque" loading="lazy" />
               <span class="dest-code">ESCALE 02 • PMI • 2024 – 2025</span>
             </div>
             <div class="dest-body">
-              <div class="dest-top"><h3>Majorque</h3><span class="dest-count" id="count-majorque">30 souvenirs</span></div>
+              <div class="dest-top"><h3>Majorque</h3><span class="dest-count" id="count-majorque">…</span></div>
               <p>Criques turquoise, villages en pierre dorée et soirées d’été aux Baléares en 2024 et 2025.</p>
               <span class="dest-link">Ouvrir l’album →</span>
             </div>
@@ -148,11 +149,11 @@
 
           <article class="dest-card" data-nav="paris" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/paris/paris-09.jpg" alt="Tour Eiffel illuminée la nuit à Paris" loading="lazy" />
+              <img src="https://journal2bord-photos.pages.dev/fichiers/fixes/couverture-paris.jpg" alt="Tour Eiffel illuminée la nuit à Paris" loading="lazy" />
               <span class="dest-code">ESCALE 03 • PAR • 2026</span>
             </div>
             <div class="dest-body">
-              <div class="dest-top"><h3>Paris</h3><span class="dest-count" id="count-paris">18 souvenirs</span></div>
+              <div class="dest-top"><h3>Paris</h3><span class="dest-count" id="count-paris">…</span></div>
               <p>La Tour Eiffel scintillante, Montmartre, le Louvre, Bouillon Chartier et la magie des lumières de Noël.</p>
               <span class="dest-link">Ouvrir l’album →</span>
             </div>
@@ -160,11 +161,11 @@
 
           <article class="dest-card" data-nav="lifestyle" tabindex="0" role="button">
             <div class="dest-cover">
-              <img src="media/lifestyle/lifestyle-12.jpg" alt="Rémi et Léna ensemble, instants du quotidien" loading="lazy" />
+              <img src="https://journal2bord-photos.pages.dev/fichiers/fixes/couverture-lifestyle.jpg" alt="Rémi et Léna ensemble, instants du quotidien" loading="lazy" />
               <span class="dest-code">CHAPITRE 04 • LIFE</span>
             </div>
             <div class="dest-body">
-              <div class="dest-top"><h3>Lifestyle</h3><span class="dest-count" id="count-lifestyle">42 instants</span></div>
+              <div class="dest-top"><h3>Lifestyle</h3><span class="dest-count" id="count-lifestyle">…</span></div>
               <p>Nos sorties spontanées, nos fous rires devant le miroir, nos bonnes adresses et tous nos petits bonheurs.</p>
               <span class="dest-link">Découvrir →</span>
             </div>
@@ -225,7 +226,7 @@
           </div>
         </div>
         <div class="gallery-grid" id="grid-majorque"></div>
-        <div class="coming-soon-card" id="majorqueEmptyState">
+        <div class="coming-soon-card" id="majorqueEmptyState" style="display: none">
           <div class="coming-stamp">ALBUM 2024 • PMI</div>
           <p class="coming-script">Nos souvenirs de Majorque arrivent ici…</p>
           <h3>L’album Majorque est prêt à accueillir nos photos</h3>
@@ -392,7 +393,7 @@
       <div class="upload-head">
         <span class="eyebrow">NOUVEAUX SOUVENIRS</span>
         <h2 id="uploadModalTitle">Ajouter des photos ou vidéos</h2>
-        <p>Choisis les fichiers puis l’album où les ranger.</p>
+        <p>Elles seront visibles par tous ceux qui ouvrent le site.</p>
       </div>
 
       <form id="uploadForm" class="upload-form">
@@ -433,19 +434,18 @@
           <div class="upload-preview-grid" id="uploadPreviewGrid" hidden></div>
         </div>
 
-        <details class="github-sync-box">
-          <summary>☁ Publier aussi en ligne sur GitHub (optionnel, pour tous vos appareils)</summary>
-          <p class="github-sync-note">
-            Sans jeton, tes photos sont enregistrées tout de suite sur cet appareil. Avec un jeton GitHub (<em>Personal Access Token</em> avec accès au dépôt <code>remitucou64-source/journal2bord</code>), elles sont aussi envoyées sur le site en ligne.
-          </p>
-          <input type="password" id="githubTokenInput" class="upload-input" placeholder="ghp_... (jeton GitHub optionnel)" autocomplete="off" />
-          <label class="upload-check upload-check-small">
-            <input type="checkbox" id="githubRememberToken" checked />
-            <span>Mémoriser le jeton sur cet appareil</span>
-          </label>
-        </details>
+        <div class="upload-rescue" id="uploadRescue" hidden>
+          <p id="uploadRescueText"></p>
+          <button type="button" class="btn btn-secondary btn-sm" id="uploadRescueBtn">Les mettre en ligne</button>
+        </div>
 
-        <p class="upload-status" id="uploadStatus" hidden></p>
+        <div class="upload-field" id="uploadCodeField">
+          <label class="upload-label" for="uploadCodeInput">4. Code secret</label>
+          <input type="password" id="uploadCodeInput" class="upload-input" autocomplete="current-password" />
+          <span class="upload-hint">Demandé une seule fois sur cet appareil.</span>
+        </div>
+
+        <p class="upload-status" id="uploadStatus" role="status" hidden></p>
 
         <div class="upload-actions">
           <button type="button" class="btn btn-secondary" id="uploadCancelBtn">Annuler</button>

@@ -2,15 +2,24 @@
 
 Site vitrine romantique conçu pour rassembler vos photos et vidéos par destination (**Accueil**, **Albanie**, **Majorque**, **Paris**, **Lifestyle**) et chronologiquement par **Années**.
 
-## 1. Mettre le site en ligne gratuitement sur GitHub Pages
-1. Décompresse ce dossier `notre-histoire-site`.
-2. Crée un nouveau dépôt sur [GitHub](https://github.com/new) (par exemple `notre-vie`).
-3. Clique sur **Add file > Upload files**, glisse tout le contenu du dossier (`index.html`, `style.css`, `script.js`, `media/`) puis clique sur **Commit changes**.
-4. Va dans **Settings > Pages**, choisis la branche `main` et le dossier `/ (root)`, puis clique sur **Save**. Ton site sera en ligne en quelques secondes !
+## 1. Où se trouve le site
+- **Le code** est sur GitHub. Chaque changement envoyé sur la branche `main` est publié par Cloudflare Pages.
+- **Toutes les photos et vidéos** sont sur Cloudflare, dans l'espace de stockage R2 `journal2bord-photos`. Il n'y en a plus sur GitHub.
+- **Le serveur de photos** (dossier `serveur/`) fait le lien entre les deux. C'est un projet Cloudflare Pages à part, `journal2bord-photos`, sur le même compte que l'espace de stockage. L'envoyer sur GitHub ne le met pas à jour.
 
-## 2. Classement automatique par Famille et par Année
-Dans `script.js`, chaque souvenir est classé automatiquement par destination et par année (`2026`, `2025`, `2024`) :
-- **Albanie** → `2026` (35 photos + 5 vidéos)
-- **Majorque** → `2024` (14 photos + 6 vidéos) & `2025` (8 photos + 2 vidéos)
-- **Paris** → `2026` (16 photos + 2 vidéos)
-- **Lifestyle** → `2026` (40 photos + 2 vidéos)
+## 2. Ajouter ou supprimer des photos
+Tout se fait depuis le site, avec le code secret :
+- **Ajouter :** bouton « Ajouter », puis choisir l'album et l'année.
+- **Supprimer :** corbeille en haut à gauche de la photo. C'est définitif.
+
+Limites :
+- Photos : réduites à 2000 pixels et converties en JPEG avant l'envoi, sans leur position GPS.
+- Vidéos : 95 Mo maximum, en MP4, MOV ou WebM.
+
+## 3. Réglages Cloudflare
+- **Changer le code secret :** projet `journal2bord-photos` > **Settings > Variables and Secrets** > `CODE_SECRET`, puis republier le serveur.
+- **Republier le serveur** (seulement si le code secret ou le dossier `serveur/` change), depuis le dossier `serveur/` :
+
+  `npx wrangler pages deploy --branch main`
+
+- **Images fixes de l'accueil** (grande photo et couvertures des albums) : dossier `fixes/` de l'espace de stockage. Pour en changer une, envoyer la nouvelle image sous un autre nom, puis mettre ce nom dans `index.html`.

@@ -1,0 +1,10 @@
+# Serveur de photos du site : projet Cloudflare Pages séparé, publié à la main
+# avec "npx wrangler pages deploy" depuis ce dossier (voir LISEZ-MOI.md).
+# Le code secret (CODE_SECRET) n'est pas ici : il se règle dans Cloudflare.
+name = "journal2bord-photos"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "journal2bord-photos"

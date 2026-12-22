@@ -1170,6 +1170,40 @@ button {
   }
 }
 
+/* Téléphone : le bouton Ajouter se réduit au « + » pour laisser la place au menu */
+@media (max-width: 480px) {
+  .add-photo-nav-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .add-photo-nav-btn span:last-child {
+    display: none;
+  }
+
+  .burger-btn {
+    flex-shrink: 0;
+  }
+
+  .header-inner {
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-script {
+    font-size: 1.5rem;
+  }
+}
+
 @media (max-width: 600px) {
   .destinations-grid {
     grid-template-columns: 1fr;
@@ -2130,27 +2164,39 @@ button {
   color: var(--white);
 }
 
+/* Affiché pendant le chargement des photos, ou si elles sont indisponibles */
+.load-notice {
+  margin: 1rem auto;
+  padding: 0 1rem;
+  text-align: center;
+  color: var(--rose-dark);
+}
+
 .memory-delete-btn {
   position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  width: 32px;
-  height: 32px;
+  top: 0.65rem;
+  left: 0.65rem;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(181, 84, 114, 0.3);
   background: rgba(255, 253, 251, 0.94);
   color: var(--rose-dark);
   display: grid;
   place-items: center;
-  font-size: 0.85rem;
-  opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
   z-index: 3;
 }
 
-.memory-card:hover .memory-delete-btn,
-.memory-delete-btn:focus-visible {
-  opacity: 1;
+.memory-delete-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .memory-delete-btn:hover {
@@ -2379,28 +2425,44 @@ button {
   place-items: center;
 }
 
-.github-sync-box {
+.upload-field[hidden],
+.upload-rescue[hidden],
+.upload-preview-grid[hidden] {
+  display: none;
+}
+
+.upload-preview-name {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0.35rem;
+  font-size: 0.68rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--ink-muted);
+}
+
+.upload-rescue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
   background: var(--white);
   border: 1px solid var(--border-rose);
   border-radius: 14px;
   padding: 0.75rem 0.95rem;
-  font-size: 0.82rem;
+}
+
+.upload-rescue p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.upload-hint {
+  font-size: 0.78rem;
   color: var(--ink-muted);
-}
-
-.github-sync-box summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--rose-deep);
-}
-
-.github-sync-note {
-  margin: 0.55rem 0;
-  line-height: 1.45;
-}
-
-.github-sync-box .upload-input {
-  width: 100%;
 }
 
 .upload-status {
@@ -2412,6 +2474,8 @@ button {
   font-size: 0.85rem;
   font-weight: 500;
   text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .upload-actions {

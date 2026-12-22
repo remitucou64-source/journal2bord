@@ -19,155 +19,16 @@ const BASE_YEARS = [2026, 2025, 2024];
 const YEAR_PAGE_SIZE = 6;
 
 /* =========================================================
-   BASE DE DONNÉES DES SOUVENIRS
+   SOUVENIRS
+   Les photos et vidéos sont stockées sur Cloudflare, pas dans ce dossier.
+   Pour en ajouter ou en supprimer : bouton « Ajouter » et corbeille du site.
    ========================================================= */
-const MEMORIES = [
-  // ==================== ALBANIE — 2026 ====================
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-01.jpg', location: 'Lac Komani & Rivière Shala', title: 'Navigation sur les eaux turquoise', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-02.jpg', location: 'Saranda, Albanie', title: 'Coucher de soleil enlacés face à la mer', featured: true },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-03.jpg', location: 'Saranda, Albanie', title: 'Fou rire à l’heure dorée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-04.jpg', location: 'Riviera Albanaise', title: 'Ambiance d’été en soirée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-05.jpg', location: 'Lekursi, Saranda', title: 'Capturer l’horizon doré', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-06.jpg', location: 'Albanie', title: 'Prêts pour sortir', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-07.jpg', location: 'Lekursi, Saranda', title: 'Face au crépuscule sur la baie', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-08.jpg', location: 'Riviera Albanaise', title: 'Sourire radieux au bord de la mer', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-09.jpg', location: 'Route côtière, Albanie', title: 'Road trip sous le soleil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-01.mp4', poster: 'media/albanie/poster-01.jpg', mime: 'video/mp4', location: 'Riviera Albanaise', title: 'Plongeon dans l’eau cristalline', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-10.jpg', location: 'Tirana, Albanie', title: 'La grande mosquée Namazgah', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-11.jpg', location: 'Albanie', title: 'Pause gourmande', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-12.jpg', location: 'Berat, Albanie', title: 'Sous le soleil de Berat', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-13.jpg', location: 'Berat, Albanie', title: 'La ville aux mille fenêtres', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-14.jpg', location: 'Berat, Albanie', title: 'Ruelles pavées et pierres anciennes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-15.jpg', location: 'Berat, Albanie', title: 'Panorama sur les toits et montagnes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-16.jpg', location: 'Saranda, Albanie', title: 'Fin d’après-midi sous les parasols', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-17.jpg', location: 'Saranda, Albanie', title: 'Ciel pastel sur la baie', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-02.mp4', poster: 'media/albanie/poster-02.jpg', mime: 'video/mp4', location: 'Riviera Albanaise', title: 'Déjeuner et détente au soleil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-03.mp4', poster: 'media/albanie/poster-03.jpg', mime: 'video/mp4', location: 'Saranda, Albanie', title: 'Coucher de soleil depuis la plage', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-18.jpg', location: 'Rivière Shala, Albanie', title: 'Entre galets blancs et falaises vertes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-19.jpg', location: 'Rivière Shala, Albanie', title: 'L’eau translucide de Shala', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-20.jpg', location: 'Lac Komani, Albanie', title: 'Selfie à deux sur le bateau', featured: true },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-21.jpg', location: 'Lac Komani, Albanie', title: 'Traversée au cœur des montagnes', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-22.jpg', location: 'Lac Komani, Albanie', title: 'Reflets émeraude', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-23.jpg', location: 'Lac Komani, Albanie', title: 'Sillage blanc sur le lac', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-24.jpg', location: 'Saranda, Albanie', title: 'Soirée sur la terrasse illuminée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-25.jpg', location: 'Ksamil, Albanie', title: 'Les parasols face aux îlots de Ksamil', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-04.mp4', poster: 'media/albanie/poster-04.jpg', mime: 'video/mp4', location: 'Lac Komani, Albanie', title: 'Au fil des gorges du lac Komani', featured: false },
-  { category: 'albanie', year: 2026, type: 'video', src: 'media/albanie/video-05.mp4', poster: 'media/albanie/poster-05.jpg', mime: 'video/mp4', location: 'Albanie', title: 'Escapade sous le soleil d’Albanie', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-26.jpg', location: 'Ksamil, Albanie', title: 'Les pieds dans le sable face au lagon', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-27.jpg', location: 'Lekursi, Saranda', title: 'Selfie à l’heure bleue', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-28.jpg', location: 'Lekursi, Saranda', title: 'Tendresse au coucher du soleil', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-29.jpg', location: 'Lekursi, Saranda', title: 'Panorama sur la baie au crépuscule', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-30.jpg', location: 'Lekursi, Saranda', title: 'Un baiser face à l’horizon doré', featured: true },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-31.jpg', location: 'Lekursi, Saranda', title: 'Complicité et éclats de rire', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-32.jpg', location: 'Albanie', title: 'Nuage embrasé au-dessus de la vallée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-33.jpg', location: 'Lekursi, Saranda', title: 'Sourires devant le ciel rose', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-34.jpg', location: 'Albanie', title: 'Selfie miroir avant la soirée', featured: false },
-  { category: 'albanie', year: 2026, type: 'image', src: 'media/albanie/albanie-35.jpg', location: 'Syri i Kaltër (Blue Eye)', title: 'Devant la source turquoise du Blue Eye', featured: false },
-
-  // ==================== MAJORQUE — 2024 ====================
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-60.jpg', location: 'Majorque, Baléares', title: 'Pause fraîcheur devant la glace', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-61.jpg', location: 'Cala de Majorque', title: 'Eaux cristallines au creux des rochers', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-62.jpg', location: 'Majorque, Baléares', title: 'Selfie complice au soleil', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-63.jpg', location: 'Majorque, Baléares', title: 'Petit-déjeuner gourmand en terrasse', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-64.jpg', location: 'Majorque, Baléares', title: 'Baiser romantique sur le ponton', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-65.jpg', location: 'Majorque, Baléares', title: 'Selfie lumineux au port', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-66.jpg', location: 'Majorque, Baléares', title: 'Enlacés au bord de l’eau', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-67.jpg', location: 'Cala Figuera, Majorque', title: 'Enlacés sur le quai face aux barques', featured: true },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-68.jpg', location: 'Palma, Majorque', title: 'Petite sieste dans le bus sous les palmiers', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-69.jpg', location: 'Majorque, Baléares', title: 'Éclat de rire au restaurant italien', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-70.jpg', location: 'Palma Aquarium, Majorque', title: 'Séance cinéma 3D à deux', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-71.jpg', location: 'Majorque, Baléares', title: 'Prêts pour la soirée avant de sortir', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-72.jpg', location: 'Majorque, Baléares', title: 'Dîner face à la mer à l’heure bleue', featured: false },
-  { category: 'majorque', year: 2024, type: 'image', src: 'media/majorque/majorque-73.jpg', location: 'Majorque, Baléares', title: 'Virée en scooter sous le soleil', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-03.mp4', poster: 'media/majorque/poster-03.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Instant de vacances sous le soleil', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-04.mp4', poster: 'media/majorque/poster-04.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Balade estivale à Majorque', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-05.mp4', poster: 'media/majorque/poster-05.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Souvenir vivant des Baléares', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-06.mp4', poster: 'media/majorque/poster-06.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Balade sous la pluie d’été', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-07.mp4', poster: 'media/majorque/poster-07.jpg', mime: 'video/mp4', location: 'Palma Aquarium, Majorque', title: 'Face aux requins et raies dans le grand bassin', featured: false },
-  { category: 'majorque', year: 2024, type: 'video', src: 'media/majorque/video-08.mp4', poster: 'media/majorque/poster-08.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Regard malicieux au soleil', featured: false },
-
-  // ==================== MAJORQUE — 2025 ====================
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-52.jpg', location: 'Majorque, Baléares', title: 'Selfie dans l’avion avant le décollage', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-53.jpg', location: 'Majorque, Baléares', title: 'Dîner aux chandelles sous les palmiers', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-54.jpg', location: 'Majorque, Baléares', title: 'Tapas et saveurs espagnoles à partager', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-55.jpg', location: 'Majorque, Baléares', title: 'Crique sauvage et eaux bleu profond', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-56.jpg', location: 'Majorque, Baléares', title: 'Les pieds dans le sable fin', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-57.jpg', location: 'Majorque, Baléares', title: 'Paella généreuse en bord de mer', featured: false },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-58.jpg', location: 'Palma de Majorque', title: 'Balade devant la cathédrale de Palma', featured: true },
-  { category: 'majorque', year: 2025, type: 'image', src: 'media/majorque/majorque-59.jpg', location: 'Cala de Majorque', title: 'Vagues turquoise entre les falaises', featured: false },
-  { category: 'majorque', year: 2025, type: 'video', src: 'media/majorque/video-01.mp4', poster: 'media/majorque/poster-01.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'En mer sous le soleil des Baléares', featured: false },
-  { category: 'majorque', year: 2025, type: 'video', src: 'media/majorque/video-02.mp4', poster: 'media/majorque/poster-02.jpg', mime: 'video/mp4', location: 'Majorque, Baléares', title: 'Ambiance d’été à Majorque', featured: false },
-
-  // ==================== PARIS — 2026 ====================
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-01.jpg', location: 'Montmartre, Paris', title: 'Le Sacré-Cœur illuminé la nuit', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-02.jpg', location: 'Musée du Louvre, Paris', title: 'Les grands salons dorés du Louvre', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-03.jpg', location: 'Montmartre, Paris', title: 'Terrasses parisiennes et lumières d’hiver', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-04.jpg', location: 'Pont sur la Seine, Paris', title: 'Selfie face à la Tour Eiffel', featured: true },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-05.jpg', location: 'Paris', title: 'Dîner italien chaleureux', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-06.jpg', location: 'Île de la Cité, Paris', title: 'Devant Notre-Dame de Paris', featured: true },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-07.jpg', location: 'Toits de Paris', title: 'Vue panoramique sur Paris et le Panthéon', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-08.jpg', location: 'Champ-de-Mars, Paris', title: 'Fou rire au pied de la Tour Eiffel', featured: true },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-09.jpg', location: 'Tour Eiffel, Paris', title: 'La Dame de Fer scintillante d’or', featured: false },
-  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-01.mp4', poster: 'media/paris/poster-01.jpg', mime: 'video/mp4', location: 'Paris', title: 'Les façades illuminées de Noël', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-10.jpg', location: 'Jardin des Tuileries, Paris', title: 'Ambiance fête foraine et magie de Noël', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-11.jpg', location: 'Bouillon Chartier, Paris', title: 'Dîner convivial chez Chartier', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-12.jpg', location: 'Paris', title: 'Session shopping et grimaces devant le miroir', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-13.jpg', location: 'Paris', title: 'Essayage élégant en boutique', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-14.jpg', location: 'Paris', title: 'Selfie complice en balade', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-15.jpg', location: 'Champ-de-Mars, Paris', title: 'Soirée devant la Tour Eiffel illuminée', featured: false },
-  { category: 'paris', year: 2026, type: 'image', src: 'media/paris/paris-16.jpg', location: 'Paris', title: 'Sapins et grands rubans rouges de Noël', featured: false },
-  { category: 'paris', year: 2026, type: 'video', src: 'media/paris/video-02.mp4', poster: 'media/paris/poster-02.jpg', mime: 'video/mp4', location: 'Tour Eiffel, Paris', title: 'Balade nocturne près de la Tour Eiffel', featured: false },
-
-  // ==================== LIFESTYLE — 2026 ====================
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/paris/paris-14.jpg', location: 'Moments à deux', title: 'Sourires spontanés', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/paris/paris-12.jpg', location: 'Virée shopping', title: 'Fous rires devant le miroir', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/albanie/albanie-34.jpg', location: 'Soirée à deux', title: 'Prêts pour sortir ensemble', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-01.jpg', location: 'Instants à deux', title: 'Complicité au quotidien', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-02.jpg', location: 'Moments partagés', title: 'Sourires et belle énergie', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-03.jpg', location: 'Escapade à deux', title: 'Parenthèse ensoleillée', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-04.jpg', location: 'Balade à deux', title: 'Douce lumière de fin de journée', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-05.jpg', location: 'Souvenir spontané', title: 'Instant complice pris sur le vif', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-06.jpg', location: 'Quotidien à deux', title: 'Petit bonheur simple', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-07.jpg', location: 'Sortie à deux', title: 'Regard complice', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-08.jpg', location: 'Ensemble', title: 'Moment gravé dans notre quotidien', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-09.jpg', location: 'Instants précieux', title: 'Belle journée à deux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-10.jpg', location: 'Pic du Midi de Bigorre', title: 'Au-dessus de la mer de nuages', featured: true },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-11.jpg', location: 'Pyrénées', title: 'Panorama enneigé face aux sommets', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-12.jpg', location: 'Match de basket', title: 'Selfie dans les gradins', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-13.jpg', location: 'Moment en famille', title: 'Tendre portrait en noir et blanc', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-14.jpg', location: 'Journée à la neige', title: 'Éclat de rire en doudoune', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-15.jpg', location: 'Bord de mer', title: 'Balade face à l’océan', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-16.jpg', location: 'Moment en famille', title: 'Sourire radieux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-17.jpg', location: 'Retour de soirée', title: 'Selfie nocturne en voiture', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-18.jpg', location: 'Soirée entre amis', title: 'Ambiance chaleureuse autour d’un verre', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-19.jpg', location: 'Virée nocturne', title: 'Sous les néons bleus', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-20.jpg', location: 'Concours équestre', title: 'Le saut d’obstacle avec style', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-21.jpg', location: 'Match à deux', title: 'Complicité dans les tribunes', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-22.jpg', location: 'À la maison', title: 'Instant tendre avec notre chat', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-23.jpg', location: 'Resto en amoureux', title: 'Burgers gourmands et frites maison', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-24.jpg', location: 'Déjeuner à deux', title: 'Sourire face à l’objectif', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-25.jpg', location: 'Soirée d’anniversaire', title: 'Le gâteau d’anniversaire lumineux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-26.jpg', location: 'Coucher de soleil', title: 'Doux baiser dans la voiture', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-27.jpg', location: 'Au bord de la piscine', title: 'Enlacés sous le soleil d’été', featured: true },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-28.jpg', location: 'Entre copains', title: 'Souvenir d’équipe', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-29.jpg', location: 'Entre amis', title: 'Belle tablée sous les arbres', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-30.jpg', location: 'Fêtes de village', title: 'Ambiance festive en bleu et blanc', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-31.jpg', location: 'Fêtes d’été', title: 'Sourires en rouge et blanc', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-32.jpg', location: 'Balade en montagne', title: 'Face aux sommets et au lac d’altitude', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-33.jpg', location: 'En altitude', title: 'Tendresse devant le paysage alpin', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-34.jpg', location: 'Randonnée à deux', title: 'Pause complice au sommet', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-35.jpg', location: 'Soirée festive', title: 'Tous ensemble en fête', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-36.jpg', location: 'Coucher de soleil', title: 'Lumière dorée sur la route', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'image', src: 'media/lifestyle/lifestyle-37.jpg', location: 'Soirée élégante', title: 'Portrait complice sur le canapé', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'video', src: 'media/lifestyle/video-01.mp4', poster: 'media/lifestyle/poster-01.jpg', mime: 'video/mp4', location: 'Au quotidien', title: 'Moment vivant à deux', featured: false },
-  { category: 'lifestyle', year: 2026, type: 'video', src: 'media/lifestyle/video-02.mp4', poster: 'media/lifestyle/poster-02.jpg', mime: 'video/mp4', location: 'Concours complet', title: 'Passage de l’obstacle rocheux', featured: false }
-  // [AUTO-MEMORIES-INSERT]
-];
-
-const CUSTOM_MEMORIES = [];
+const SERVEUR = 'https://journal2bord-photos.pages.dev';
+const CLOUD_MEMORIES = [];   // en ligne, visibles par tout le monde (le plus récent en premier)
+const CUSTOM_MEMORIES = [];  // anciens ajouts, enregistrés seulement sur cet appareil
 
 function getAllMemories() {
-  return [...MEMORIES, ...CUSTOM_MEMORIES];
+  return [...CUSTOM_MEMORIES, ...CLOUD_MEMORIES];
 }
 
 function getItemYear(item) {
@@ -178,7 +39,7 @@ function getUniqueMemories() {
   const seen = new Set();
   const unique = [];
   for (const item of getAllMemories()) {
-    const key = item.customId ? `custom-${item.customId}` : item.src;
+    const key = item.empreinte || item.src;
     if (!seen.has(key)) {
       seen.add(key);
       unique.push(item);
@@ -277,16 +138,16 @@ function createMemoryCard(item, indexInList, listRef, showCategoryTag = false) {
     mediaWrap.appendChild(badge);
   }
 
-  if (item.customId) {
+  if (item.customId || item.cloudId) {
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'memory-delete-btn';
-    delBtn.title = 'Supprimer ce souvenir ajouté';
+    delBtn.title = 'Supprimer ce souvenir';
     delBtn.setAttribute('aria-label', 'Supprimer ce souvenir');
-    delBtn.textContent = '🗑';
+    delBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>';
     delBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      deleteCustomMemory(item.customId);
+      removeMemory(item);
     });
     mediaWrap.appendChild(delBtn);
   }
@@ -357,7 +218,7 @@ function buildYearPickerCards() {
     card.className = 'year-card';
     card.innerHTML = `
       <div class="year-card-cover">
-        <img src="${coverItem ? coverItem.src : 'media/accueil/hero.jpg'}" alt="Souvenirs de ${yr}" loading="lazy" />
+        <img src="${coverItem ? coverItem.src : `${SERVEUR}/fichiers/fixes/accueil.jpg`}" alt="Souvenirs de ${yr}" loading="lazy" />
         <div class="year-card-overlay">
           <span class="year-card-big">${yr}</span>
           <span class="year-card-badge">${itemsOfYear.length} souvenir${itemsOfYear.length > 1 ? 's' : ''}</span>
@@ -872,12 +733,203 @@ function initOrResizeGlobe() {
   animate();
 }
 
-/* ==================== STOCKAGE LOCAL (INDEXEDDB) & AJOUT FACILE DE PHOTOS ==================== */
+/* ==================== SOUVENIRS EN LIGNE (STOCKAGE CLOUDFLARE R2) ==================== */
+const API_SOUVENIRS = `${SERVEUR}/api/souvenirs`;
+const CODE_STORAGE = 'journal2bord_code';
+const PHOTO_MAX_SIDE = 2000;   // les photos sont réduites à cette taille avant l'envoi
+const VIDEO_MAX_MB = 95;       // Cloudflare refuse les envois de plus de 100 Mo
+
+function getSavedCode() {
+  try { return localStorage.getItem(CODE_STORAGE) || ''; } catch (_) { return ''; }
+}
+
+function saveCode(code) {
+  try {
+    if (code) localStorage.setItem(CODE_STORAGE, code);
+    else localStorage.removeItem(CODE_STORAGE);
+  } catch (_) {}
+}
+
+function toCloudMemory(s) {
+  const url = `${SERVEUR}/fichiers/souvenirs/${s.id}`;
+  return {
+    cloudId: s.id,
+    empreinte: s.empreinte,
+    category: s.album,
+    year: s.annee,
+    type: s.type,
+    // #t=0.1 : affiche la première image sur iPhone quand la vidéo n'a pas d'affiche
+    src: s.type === 'video' && !s.affiche ? `${url}#t=0.1` : url,
+    poster: s.affiche ? `${SERVEUR}/fichiers/affiches/${s.affiche}` : undefined,
+    location: s.lieu,
+    title: s.titre || 'Souvenir ajouté',
+    featured: s.coeur
+  };
+}
+
+async function loadCloudMemories() {
+  const notice = document.getElementById('loadNotice');
+  try {
+    const res = await fetch(API_SOUVENIRS, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Erreur ${res.status}`);
+    const { souvenirs } = await res.json();
+    CLOUD_MEMORIES.splice(0, CLOUD_MEMORIES.length, ...souvenirs.map(toCloudMemory).reverse());
+    if (notice) notice.hidden = true;
+  } catch (err) {
+    console.warn('Souvenirs en ligne indisponibles :', err);
+    if (notice) notice.textContent = 'Les photos ne se chargent pas. Vérifie ta connexion, puis recharge la page.';
+  }
+}
+
+/* Message lisible à partir d'une réponse d'erreur du serveur */
+function describeError(status, body) {
+  if (status === 401) return 'Code secret incorrect.';
+  if (status === 404 || status === 405 || status === 501) {
+    return 'L’ajout de photos n’est pas activé sur cette adresse du site.';
+  }
+  try { return JSON.parse(body).erreur || `Erreur ${status}`; } catch (_) { return `Erreur ${status}`; }
+}
+
+async function checkCode(code) {
+  const res = await fetch(`${SERVEUR}/api/code`, { method: 'POST', headers: { 'X-Code': encodeURIComponent(code) } });
+  if (res.status === 204) return;
+  const err = new Error(describeError(res.status, await res.text()));
+  err.wrongCode = res.status === 401;
+  throw err;
+}
+
+function sendToCloud(blob, { category, year, featured }, code, onProgress) {
+  return new Promise((resolve, reject) => {
+    const params = new URLSearchParams({ album: category, annee: year, coeur: featured ? '1' : '0' });
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_SOUVENIRS}?${params}`);
+    xhr.setRequestHeader('X-Code', encodeURIComponent(code));
+    xhr.setRequestHeader('Content-Type', blob.type);
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100)); };
+    xhr.onload = () => {
+      if (xhr.status === 201) resolve(toCloudMemory(JSON.parse(xhr.responseText)));
+      else reject(new Error(describeError(xhr.status, xhr.responseText)));
+    };
+    xhr.onerror = () => reject(new Error('Connexion perdue pendant l’envoi.'));
+    xhr.send(blob);
+  });
+}
+
+/* Supprime un souvenir : en ligne pour tout le monde, ou sur cet appareil seulement */
+async function removeMemory(item) {
+  const question = item.cloudId
+    ? 'Supprimer ce souvenir du site, pour tout le monde ?'
+    : 'Supprimer ce souvenir ? Il est enregistré seulement sur cet appareil.';
+  if (!window.confirm(question)) return;
+  if (item.customId) {
+    await deleteCustomMemory(item.customId);
+    return;
+  }
+  const code = getSavedCode() || (window.prompt('Code secret pour supprimer :') || '').trim();
+  if (!code) return;
+  try {
+    const res = await fetch(`${API_SOUVENIRS}/${item.cloudId}`, {
+      method: 'DELETE',
+      headers: { 'X-Code': encodeURIComponent(code) }
+    });
+    if (res.status === 401) saveCode('');
+    if (res.status !== 204) throw new Error(describeError(res.status, await res.text()));
+    saveCode(code);
+    CLOUD_MEMORIES.splice(CLOUD_MEMORIES.indexOf(item), 1);
+  } catch (err) {
+    window.alert(`Suppression impossible. ${err.message}`);
+  }
+  renderAllAlbums();
+}
+
+/* ==================== PRÉPARATION DES FICHIERS AVANT L'ENVOI ==================== */
+function getFileKind(file) {
+  if (file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(file.name)) return 'image';
+  if (/^video\/(mp4|quicktime|webm|x-m4v)$/.test(file.type) || /\.(mp4|mov|m4v|webm)$/i.test(file.name)) return 'video';
+  return null;
+}
+
+let heicConverter = null;
+function loadHeicConverter() {
+  heicConverter = heicConverter || new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'vendor/heic-to.js';
+    script.onload = () => resolve(HeicTo);
+    script.onerror = () => { heicConverter = null; reject(new Error('Convertisseur HEIC indisponible.')); };
+    document.head.appendChild(script);
+  });
+  return heicConverter;
+}
+
+async function decodeImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return { source: img, width: img.naturalWidth, height: img.naturalHeight };
+  } catch (_) {
+    // Photo iPhone (HEIC) que ce navigateur ne sait pas lire
+    const convert = await loadHeicConverter();
+    const bitmap = await convert({ blob: file, type: 'bitmap' });
+    return { source: bitmap, width: bitmap.width, height: bitmap.height };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/* Convertit en JPEG allégé, ce qui retire aussi la position GPS de la photo */
+async function preparePhoto(file) {
+  let decoded;
+  try {
+    decoded = await decodeImage(file);
+  } catch (_) {
+    throw new Error('Photo illisible.');
+  }
+  const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(decoded.width, decoded.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(decoded.width * scale);
+  canvas.height = Math.round(decoded.height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(decoded.source, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.86));
+  if (!blob) throw new Error('Photo illisible.');
+  return blob;
+}
+
+/* Les informations d'une vidéo sont au début ou à la fin du fichier : on y cherche
+   le format HEVC (iPhone) et on remplace la position GPS par des zéros. */
+async function prepareVideo(file) {
+  const edge = 4 * 1024 * 1024;
+  const cuts = file.size <= edge * 2 ? [[0, file.size]] : [[0, edge], [file.size - edge, file.size]];
+  const parts = [];
+  let position = 0;
+  let hevc = false;
+  for (const [start, end] of cuts) {
+    const bytes = new Uint8Array(await file.slice(start, end).arrayBuffer());
+    const text = new TextDecoder('latin1').decode(bytes);
+    hevc = hevc || /hvc1|hev1/.test(text);
+    for (const match of text.matchAll(/[+-]\d{2}\.\d{3,6}[+-]\d{3}\.\d{3,6}(?:[+-]\d+(?:\.\d+)?)?\//g)) {
+      for (let i = match.index; i < match.index + match[0].length; i++) {
+        if (bytes[i] >= 49 && bytes[i] <= 57) bytes[i] = 48;
+      }
+    }
+    if (start > position) parts.push(file.slice(position, start));
+    parts.push(bytes);
+    position = end;
+  }
+  const isWebm = file.type === 'video/webm' || /\.webm$/i.test(file.name);
+  return { blob: new Blob(parts, { type: isWebm ? 'video/webm' : 'video/mp4' }), hevc };
+}
+
+/* ==================== ANCIENS SOUVENIRS ENREGISTRÉS SUR CET APPAREIL ====================
+   Avant le stockage en ligne, les ajouts restaient dans le navigateur (IndexedDB).
+   On les affiche encore et la fenêtre d'ajout propose de les mettre en ligne. */
 const DB_NAME = 'notre_vie_db';
 const DB_STORE = 'custom_memories';
-const GITHUB_OWNER = 'remitucou64-source';
-const GITHUB_REPO = 'journal2bord';
-const GITHUB_TOKEN_STORAGE = 'notre_vie_gh_token';
 
 function openMemoriesDB() {
   return new Promise((resolve, reject) => {
@@ -910,15 +962,13 @@ async function loadCustomMemories() {
     records
       .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
       .forEach((rec) => {
-        const blobUrl = URL.createObjectURL(rec.blob);
         CUSTOM_MEMORIES.push({
           customId: rec.id,
+          file: rec.blob,
           category: rec.category,
           year: Number(rec.year) || CATEGORY_DEFAULT_YEAR[rec.category] || 2026,
           type: rec.type,
-          src: blobUrl,
-          mime: rec.mime,
-          location: CATEGORY_LABELS[rec.category] || rec.category,
+          src: URL.createObjectURL(rec.blob),
           title: rec.title || 'Souvenir ajouté',
           featured: Boolean(rec.featured)
         });
@@ -926,16 +976,6 @@ async function loadCustomMemories() {
   } catch (err) {
     console.warn('Chargement des souvenirs locaux impossible :', err);
   }
-}
-
-async function saveCustomMemoryRecord(record) {
-  const db = await openMemoriesDB();
-  await new Promise((resolve, reject) => {
-    const tx = db.transaction(DB_STORE, 'readwrite');
-    tx.objectStore(DB_STORE).put(record);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
 }
 
 async function deleteCustomMemory(customId) {
@@ -949,9 +989,7 @@ async function deleteCustomMemory(customId) {
     });
     const idx = CUSTOM_MEMORIES.findIndex((m) => m.customId === customId);
     if (idx !== -1) {
-      if (CUSTOM_MEMORIES[idx].src.startsWith('blob:')) {
-        URL.revokeObjectURL(CUSTOM_MEMORIES[idx].src);
-      }
+      URL.revokeObjectURL(CUSTOM_MEMORIES[idx].src);
       CUSTOM_MEMORIES.splice(idx, 1);
     }
     renderAllAlbums();
@@ -960,119 +998,9 @@ async function deleteCustomMemory(customId) {
   }
 }
 
-function fileToBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = String(reader.result || '');
-      const commaIdx = result.indexOf(',');
-      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
-    };
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
-}
-
-function utf8ToBase64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) {
-    binary += String.fromCharCode(bytes[i]);
-  }
-  return btoa(binary);
-}
-
-function base64ToUtf8(b64) {
-  const binary = atob(b64.replace(/\s/g, ''));
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return new TextDecoder().decode(bytes);
-}
-
-async function publishToGitHub(token, entries, onProgress) {
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-    'Content-Type': 'application/json'
-  };
-
-  const uploadedSpecs = [];
-  for (let i = 0; i < entries.length; i++) {
-    const entry = entries[i];
-    if (onProgress) onProgress(`Envoi sur GitHub (${i + 1}/${entries.length})…`);
-    const extMatch = (entry.file.name || '').match(/\.([a-zA-Z0-9]+)$/);
-    const ext = extMatch ? extMatch[1].toLowerCase() : entry.type === 'video' ? 'mp4' : 'jpg';
-    const fileName = `custom-${Date.now()}-${i + 1}.${ext}`;
-    const repoPath = `media/${entry.category}/${fileName}`;
-    const contentB64 = await fileToBase64(entry.file);
-
-    const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify({
-        message: `Ajout souvenir ${entry.category} (${fileName})`,
-        content: contentB64
-      })
-    });
-    if (!putRes.ok) {
-      const errData = await putRes.json().catch(() => ({}));
-      throw new Error(errData.message || `Erreur GitHub (${putRes.status})`);
-    }
-    uploadedSpecs.push({
-      category: entry.category,
-      year: entry.year,
-      type: entry.type,
-      src: repoPath,
-      mime: entry.mime,
-      featured: entry.featured
-    });
-  }
-
-  if (onProgress) onProgress('Mise à jour de la galerie sur GitHub…');
-  const scriptRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/script.js`, {
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-  });
-  if (!scriptRes.ok) {
-    throw new Error(`Impossible de lire script.js sur GitHub (${scriptRes.status})`);
-  }
-  const scriptJson = await scriptRes.json();
-  const currentScript = base64ToUtf8(scriptJson.content);
-  const marker = '  // [AUTO-MEMORIES-INSERT]';
-  if (!currentScript.includes(marker)) {
-    throw new Error('Marqueur d’insertion introuvable dans script.js');
-  }
-
-  const newLines = uploadedSpecs
-    .map((s) => {
-      const loc = CATEGORY_LABELS[s.category] || s.category;
-      const mimePart = s.type === 'video' && s.mime ? `, mime: '${s.mime}'` : '';
-      return `  { category: '${s.category}', year: ${s.year}, type: '${s.type}', src: '${s.src}'${mimePart}, location: '${loc}', title: 'Souvenir ajouté', featured: ${s.featured} },`;
-    })
-    .join('\n');
-
-  const updatedScript = currentScript.replace(marker, `${newLines}\n${marker}`);
-  const updateRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/script.js`, {
-    method: 'PUT',
-    headers,
-    body: JSON.stringify({
-      message: `Ajout de ${uploadedSpecs.length} souvenir(s) depuis le site`,
-      content: utf8ToBase64(updatedScript),
-      sha: scriptJson.sha
-    })
-  });
-  if (!updateRes.ok) {
-    const errData = await updateRes.json().catch(() => ({}));
-    throw new Error(errData.message || `Erreur mise à jour script.js (${updateRes.status})`);
-  }
-}
-
+/* ==================== FENÊTRE D'AJOUT ==================== */
 (function initUploadSystem() {
   const modal = document.getElementById('uploadModal');
-  const openNavBtn = document.getElementById('openUploadBtn');
-  const closeBtn = document.getElementById('uploadCloseBtn');
-  const cancelBtn = document.getElementById('uploadCancelBtn');
   const form = document.getElementById('uploadForm');
   const destPicker = document.getElementById('uploadDestPicker');
   const yearSelect = document.getElementById('uploadYearSelect');
@@ -1082,113 +1010,137 @@ async function publishToGitHub(token, entries, onProgress) {
   const previewGrid = document.getElementById('uploadPreviewGrid');
   const submitBtn = document.getElementById('uploadSubmitBtn');
   const statusEl = document.getElementById('uploadStatus');
-  const tokenInput = document.getElementById('githubTokenInput');
-  const rememberToken = document.getElementById('githubRememberToken');
+  const codeField = document.getElementById('uploadCodeField');
+  const codeInput = document.getElementById('uploadCodeInput');
+  const rescueBox = document.getElementById('uploadRescue');
+  const rescueText = document.getElementById('uploadRescueText');
   if (!modal || !form) return;
 
   let selectedDest = 'albanie';
-  let queuedFiles = [];
+  let queue = [];      // { file, kind, local? } — local : ancien souvenir de cet appareil
+  let sending = false;
 
-  try {
-    const savedToken = localStorage.getItem(GITHUB_TOKEN_STORAGE);
-    if (savedToken && tokenInput) tokenInput.value = savedToken;
-  } catch (_) {}
+  // L'ancien système gardait un jeton GitHub dans le navigateur : il ne sert plus
+  try { localStorage.removeItem('notre_vie_gh_token'); } catch (_) {}
+
+  function showStatus(message) {
+    statusEl.textContent = message;
+    statusEl.hidden = !message;
+  }
 
   function setDestination(dest) {
     selectedDest = dest;
     destPicker.querySelectorAll('.dest-pick-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.dest === dest);
     });
-    const defYear = CATEGORY_DEFAULT_YEAR[dest] || 2026;
-    if (yearSelect) yearSelect.value = String(defYear);
+    yearSelect.value = String(CATEGORY_DEFAULT_YEAR[dest] || 2026);
+  }
+
+  function refreshForm() {
+    codeField.hidden = Boolean(getSavedCode());
+    submitBtn.disabled = sending || !queue.length;
+    const waiting = CUSTOM_MEMORIES.filter((m) => !queue.some((q) => q.local === m)).length;
+    rescueBox.hidden = sending || waiting === 0;
+    rescueText.textContent = waiting > 1
+      ? `${waiting} souvenirs sont enregistrés seulement sur cet appareil.`
+      : 'Un souvenir est enregistré seulement sur cet appareil.';
   }
 
   function renderPreviews() {
     previewGrid.innerHTML = '';
-    if (!queuedFiles.length) {
-      previewGrid.hidden = true;
-      submitBtn.disabled = true;
-      return;
-    }
-    previewGrid.hidden = false;
-    submitBtn.disabled = false;
-
-    queuedFiles.forEach((file, idx) => {
+    previewGrid.hidden = !queue.length;
+    queue.forEach((entry) => {
       const item = document.createElement('div');
       item.className = 'upload-preview-item';
-      const url = URL.createObjectURL(file);
-      if (file.type.startsWith('video/')) {
-        const vid = document.createElement('video');
-        vid.src = url;
-        vid.muted = true;
-        item.appendChild(vid);
+      const url = URL.createObjectURL(entry.file);
+      const media = document.createElement(entry.kind === 'video' ? 'video' : 'img');
+      if (entry.kind === 'video') {
+        media.muted = true;
+        media.preload = 'metadata';
       } else {
-        const img = document.createElement('img');
-        img.src = url;
-        img.alt = file.name;
-        img.onload = () => URL.revokeObjectURL(url);
-        item.appendChild(img);
+        media.alt = entry.file.name || 'Photo';
+        media.onload = () => URL.revokeObjectURL(url);
       }
+      media.onerror = () => {
+        // Aperçu impossible (photo HEIC hors iPhone) : la conversion se fait à l'envoi
+        URL.revokeObjectURL(url);
+        const name = document.createElement('span');
+        name.className = 'upload-preview-name';
+        name.textContent = entry.file.name || 'Fichier';
+        media.replaceWith(name);
+      };
+      media.src = url;
+      item.appendChild(media);
 
-      const removeBtn = document.createElement('button');
-      removeBtn.type = 'button';
-      removeBtn.className = 'upload-preview-remove';
-      removeBtn.textContent = '✕';
-      removeBtn.setAttribute('aria-label', 'Retirer ce fichier');
-      removeBtn.addEventListener('click', () => {
-        queuedFiles.splice(idx, 1);
-        renderPreviews();
-      });
-      item.appendChild(removeBtn);
+      if (!sending) {
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'upload-preview-remove';
+        removeBtn.textContent = '✕';
+        removeBtn.setAttribute('aria-label', 'Retirer ce fichier');
+        removeBtn.addEventListener('click', () => {
+          queue = queue.filter((q) => q !== entry);
+          renderPreviews();
+        });
+        item.appendChild(removeBtn);
+      }
       previewGrid.appendChild(item);
     });
+    refreshForm();
   }
 
   function addFiles(fileList) {
-    const valid = Array.from(fileList || []).filter(
-      (f) => f.type.startsWith('image/') || f.type.startsWith('video/')
-    );
-    if (!valid.length) return;
-    queuedFiles = queuedFiles.concat(valid);
+    if (sending) return;
+    const refused = [];
+    Array.from(fileList || []).forEach((file) => {
+      const kind = getFileKind(file);
+      if (!kind) refused.push(`${file.name} : format non pris en charge.`);
+      else if (kind === 'video' && file.size > VIDEO_MAX_MB * 1024 * 1024) {
+        refused.push(`${file.name} : vidéo trop lourde (${VIDEO_MAX_MB} Mo maximum).`);
+      } else queue.push({ file, kind });
+    });
+    showStatus(refused.join('\n'));
     renderPreviews();
-    statusEl.hidden = true;
   }
 
   function openModal(presetDest) {
-    if (presetDest && CATEGORY_LABELS[presetDest]) {
-      setDestination(presetDest);
-    } else {
+    if (!sending) {
       const activeView = document.querySelector('.view.active');
-      const current = activeView ? activeView.dataset.view : '';
-      setDestination(CATEGORY_LABELS[current] ? current : 'albanie');
+      const wanted = presetDest || (activeView ? activeView.dataset.view : '');
+      setDestination(CATEGORY_LABELS[wanted] ? wanted : 'albanie');
+      showStatus('');
+      refreshForm();
     }
-    statusEl.hidden = true;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
 
   function closeModal() {
+    if (sending) return; // l'envoi en cours reste visible
     modal.hidden = true;
     document.body.style.overflow = '';
   }
 
-  if (openNavBtn) openNavBtn.addEventListener('click', () => openModal());
+  document.getElementById('openUploadBtn').addEventListener('click', () => openModal());
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-open-upload]');
-    if (trigger) {
-      openModal(trigger.dataset.openUpload);
-    }
+    if (trigger) openModal(trigger.dataset.openUpload);
   });
-
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
+  document.getElementById('uploadCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('uploadCancelBtn').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
   destPicker.addEventListener('click', (e) => {
     const btn = e.target.closest('.dest-pick-btn');
     if (btn) setDestination(btn.dataset.dest);
+  });
+
+  document.getElementById('uploadRescueBtn').addEventListener('click', () => {
+    CUSTOM_MEMORIES.forEach((m) => {
+      if (!queue.some((q) => q.local === m)) queue.push({ file: m.file, kind: m.type, local: m });
+    });
+    showStatus('Ils garderont leur album et leur année. Garde cette page ouverte pendant l’envoi.');
+    renderPreviews();
   });
 
   dropzone.addEventListener('click', () => fileInput.click());
@@ -1202,106 +1154,96 @@ async function publishToGitHub(token, entries, onProgress) {
     addFiles(fileInput.files);
     fileInput.value = '';
   });
-
-  ['dragenter', 'dragover'].forEach((evt) => {
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach((evt) => {
     dropzone.addEventListener(evt, (e) => {
       e.preventDefault();
-      dropzone.classList.add('dragover');
+      dropzone.classList.toggle('dragover', evt === 'dragenter' || evt === 'dragover');
     });
   });
-  ['dragleave', 'drop'].forEach((evt) => {
-    dropzone.addEventListener(evt, (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-    });
-  });
-  dropzone.addEventListener('drop', (e) => {
-    addFiles(e.dataTransfer ? e.dataTransfer.files : []);
-  });
+  dropzone.addEventListener('drop', (e) => addFiles(e.dataTransfer ? e.dataTransfer.files : []));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!queuedFiles.length) return;
-
-    const year = Number(yearSelect.value) || CATEGORY_DEFAULT_YEAR[selectedDest] || 2026;
-    const featured = Boolean(featuredCheck.checked);
-    const token = tokenInput ? tokenInput.value.trim() : '';
-
-    submitBtn.disabled = true;
-    statusEl.hidden = false;
-    statusEl.textContent = 'Enregistrement des souvenirs…';
-
-    try {
-      if (token && rememberToken && rememberToken.checked) {
-        try {
-          localStorage.setItem(GITHUB_TOKEN_STORAGE, token);
-        } catch (_) {}
-      }
-
-      const entriesToSync = [];
-      for (let i = 0; i < queuedFiles.length; i++) {
-        const file = queuedFiles[i];
-        const isVideo = file.type.startsWith('video/');
-        const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${i}`;
-        const record = {
-          id,
-          category: selectedDest,
-          year,
-          type: isVideo ? 'video' : 'image',
-          mime: file.type || (isVideo ? 'video/mp4' : 'image/jpeg'),
-          featured,
-          createdAt: Date.now() + i,
-          blob: file
-        };
-        await saveCustomMemoryRecord(record);
-        const blobUrl = URL.createObjectURL(file);
-        CUSTOM_MEMORIES.push({
-          customId: id,
-          category: selectedDest,
-          year,
-          type: record.type,
-          src: blobUrl,
-          mime: record.mime,
-          location: CATEGORY_LABELS[selectedDest] || selectedDest,
-          title: 'Souvenir ajouté',
-          featured
-        });
-        entriesToSync.push({
-          file,
-          category: selectedDest,
-          year,
-          type: record.type,
-          mime: record.mime,
-          featured
-        });
-      }
-
-      if (token) {
-        await publishToGitHub(token, entriesToSync, (msg) => {
-          statusEl.textContent = msg;
-        });
-      }
-
-      renderAllAlbums();
-      queuedFiles = [];
-      renderPreviews();
-      featuredCheck.checked = false;
-      closeModal();
-      switchView(selectedDest);
-    } catch (err) {
-      statusEl.textContent = `Ajouté localement, mais erreur GitHub : ${err.message}`;
-      renderAllAlbums();
-      submitBtn.disabled = false;
+    if (sending || !queue.length) return;
+    const code = getSavedCode() || codeInput.value.trim();
+    if (!code) {
+      showStatus('Entre le code secret pour ajouter des souvenirs.');
+      codeInput.focus();
+      return;
     }
+
+    const choice = {
+      category: selectedDest,
+      year: Number(yearSelect.value) || CATEGORY_DEFAULT_YEAR[selectedDest],
+      featured: featuredCheck.checked
+    };
+    sending = true;
+    showStatus('Vérification du code…');
+    renderPreviews();
+
+    const added = [];
+    const failures = [];
+    let hevcCount = 0;
+    try {
+      await checkCode(code);
+      saveCode(code);
+      codeInput.value = '';
+
+      const entries = [...queue];
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        const label = `Envoi ${i + 1} sur ${entries.length}`;
+        showStatus(`${label}… Garde cette page ouverte.`);
+        try {
+          let blob;
+          if (entry.kind === 'image') {
+            blob = await preparePhoto(entry.file);
+          } else {
+            const video = await prepareVideo(entry.file);
+            blob = video.blob;
+            if (video.hevc) hevcCount += 1;
+          }
+          const memory = await sendToCloud(blob, entry.local || choice, code, (percent) => {
+            showStatus(`${label} (${percent} %). Garde cette page ouverte.`);
+          });
+          CLOUD_MEMORIES.unshift(memory);
+          added.push(memory);
+          queue = queue.filter((q) => q !== entry); // un nouvel essai ne renverra que les échecs
+          if (entry.local) await deleteCustomMemory(entry.local.customId);
+        } catch (err) {
+          failures.push(`${entry.file.name || 'Fichier'} : ${err.message}`);
+        }
+      }
+    } catch (err) {
+      if (err.wrongCode) saveCode('');
+      failures.push(err instanceof TypeError ? 'Connexion impossible. Vérifie ton réseau.' : err.message);
+    }
+
+    sending = false;
+    renderAllAlbums();
+    renderPreviews();
+    const hevcNote = hevcCount
+      ? 'Vidéo ajoutée au format iPhone (HEVC) : elle peut rester noire sur certains ordinateurs et téléphones Android. '
+        + 'Pour l’éviter la prochaine fois, sur l’iPhone : Réglages > Appareil photo > Formats > Le plus compatible.'
+      : '';
+    if (failures.length) {
+      const summary = added.length ? `${added.length} ajouté${added.length > 1 ? 's' : ''}, mais il reste un problème :\n` : '';
+      showStatus(summary + failures.join('\n'));
+      return;
+    }
+    featuredCheck.checked = false;
+    if (hevcNote) {
+      showStatus(hevcNote);
+      return;
+    }
+    closeModal();
+    switchView(added[0].category);
   });
 })();
 
 // Initialisation
-renderAllAlbums();
 resetYearSelection();
-loadCustomMemories().then(() => {
-  if (CUSTOM_MEMORIES.length > 0) renderAllAlbums();
-});
+Promise.all([loadCloudMemories(), loadCustomMemories()]).then(renderAllAlbums);
 
 const initialHash = window.location.hash.replace('#', '');
 if (['accueil', 'albanie', 'majorque', 'paris', 'lifestyle', 'annees', 'voyages'].includes(initialHash)) {
